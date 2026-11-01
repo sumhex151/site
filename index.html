@@ -1,18 +1,54 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-locked">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="sumhex's homepage. Socials, music and 88×31 buttons.">
-  <meta name="theme-color" content="#67b9e5">
+  <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="light">
   <title>sumhex's site</title>
   <link rel="icon" type="image/x-icon" href="files/SETUP01.ICO">
-  <link rel="preload" as="image" href="files/aero-header.jpg" type="image/jpeg" fetchpriority="high">
+  <style>:root.is-locked,:root.is-unlocking{overflow:hidden}:root.is-locked,:root.is-locked body{background:#000}:root.is-locked .site-shell,:root.is-locked .skip-link{visibility:hidden}</style>
+  <link rel="preload" as="image" href="files/ios4-wallpaper.jpg" type="image/jpeg" fetchpriority="high">
+  <link rel="preload" as="image" href="files/aero-header.jpg" type="image/jpeg" fetchpriority="low">
   <link rel="stylesheet" href="files/style.css?v=ios6-discord-alert-3">
+  <link rel="stylesheet" href="files/entry.css?v=ios4-entry-5">
+  <script src="files/entry.js?v=ios4-entry-5" defer></script>
   <script src="files/app.js?v=playlist-resume-1" defer></script>
 </head>
 <body>
+  <noscript><style>:root.is-locked{overflow:auto}:root.is-locked body{background:var(--settings-background)}:root.is-locked .site-shell,:root.is-locked .skip-link{visibility:visible}.entry-gate{display:none!important}</style></noscript>
+  <section class="entry-gate" id="entry-gate" role="dialog" aria-modal="true" aria-label="Unlock sumhex's site">
+    <div class="entry-device">
+      <div class="entry-screen">
+        <div class="entry-wallpaper" aria-hidden="true"></div>
+        <div class="entry-status">
+          <div class="entry-status-left">
+            <svg class="entry-signal" viewBox="0 0 28 16" aria-hidden="true"><path d="M0 12h4v4H0zm6-3h4v7H6zm6-3h4v10h-4zm6-3h4v13h-4zm6-3h4v16h-4z"/></svg>
+            <span>AT&amp;T</span>
+            <svg class="entry-wifi" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 5a15 15 0 0 1 20 0l-2 2a12 12 0 0 0-16 0zm4 4a9 9 0 0 1 12 0l-2 2a6 6 0 0 0-8 0zm4 4a3 3 0 0 1 4 0l-2 3z"/></svg>
+          </div>
+          <svg class="entry-status-lock" viewBox="0 0 14 18" aria-hidden="true"><path d="M3 7V4a4 4 0 0 1 8 0v3h2v10H1V7zm2 0h4V4a2 2 0 0 0-4 0z"/></svg>
+          <div class="entry-status-right" aria-hidden="true">
+            <svg class="entry-rotation" viewBox="0 0 24 22"><path d="M20 10a8 8 0 1 0-2 7l1.5 1.5A10 10 0 1 1 22 10h2l-3 4-3-4z"/><path d="M9 10V8a3 3 0 0 1 6 0v2h1v7H8v-7zm1.5 0h3V8a1.5 1.5 0 0 0-3 0z"/></svg>
+            <span>22%</span>
+            <svg class="entry-battery" viewBox="0 0 29 14"><rect x="1" y="1" width="24" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M27 4h2v6h-2zM3 3h5v8H3z"/></svg>
+          </div>
+        </div>
+        <div class="entry-clock">
+          <time id="entry-time">6:01</time>
+          <time id="entry-date">Wednesday, August 18</time>
+        </div>
+        <div class="entry-footer">
+          <div class="entry-unlock-track">
+            <span class="entry-unlock-label" aria-hidden="true">slide to unlock</span>
+            <input class="entry-unlock" id="entry-unlock" type="range" min="0" max="100" step="0.1" value="0" autocomplete="off" aria-label="Slide to unlock" aria-controls="site-content" aria-valuetext="Locked">
+          </div>
+        </div>
+      </div>
+    </div>
+    <audio id="entry-unlock-sound" src="files/ios4-unlock.wav" preload="auto" aria-hidden="true"></audio>
+  </section>
   <a class="skip-link" href="#home">Skip to content</a>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 2.5 13 8l-8 5.5z"/></symbol>
@@ -30,7 +66,7 @@
     <symbol id="i-note" viewBox="0 0 32 32"><path d="M13 6v16.2a5.8 4.3 0 1 0 3 3.8V12l10-2v9.2a5.8 4.3 0 1 0 3 3.8V2z"/></symbol>
     <defs><linearGradient id="ios-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#eceef0"/><stop offset="1" stop-color="#969da3"/></linearGradient></defs>
   </svg>
-  <div class="site-shell">
+  <div class="site-shell" id="site-content">
     <header class="site-header">
       <a class="wordmark" href="#home" aria-label="sumhex home">sumhex</a>
     </header>
