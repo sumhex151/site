@@ -109,7 +109,7 @@
 
   const tracks = [
     { title: "incandescense", artist: "ilydima", file: "ilydima - incandescense.mp3", duration: 183 },
-    { title: "Scar Doesn't Disappear", artist: "", file: "Yume Nikki - Scar Doesn't Disappear.mp3", duration: 62 },
+    { title: "Scar Doesn't Disappear", artist: "Yume Nikki", file: "Yume Nikki - Scar Doesn't Disappear.mp3", duration: 62 },
   ];
   const audio = $("myaudio");
   const amp = $("music");
