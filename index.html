@@ -11,28 +11,26 @@
   <style>:root.is-locked,:root.is-unlocking{overflow:hidden}:root.is-locked,:root.is-locked body{background:#000}:root.is-locked .site-shell,:root.is-locked .skip-link{visibility:hidden}</style>
   <link rel="preload" as="image" href="files/ios4-wallpaper.jpg" type="image/jpeg" fetchpriority="high">
   <link rel="preload" as="image" href="files/aero-header.jpg" type="image/jpeg" fetchpriority="low">
-  <link rel="stylesheet" href="files/style.css?v=ios6-discord-alert-3">
-  <link rel="stylesheet" href="files/entry.css?v=ios4-entry-5">
-  <script src="files/entry.js?v=ios4-entry-5" defer></script>
-  <script src="files/app.js?v=playlist-resume-1" defer></script>
+  <link rel="stylesheet" href="files/style.css?v=unslop-8">
+  <link rel="stylesheet" href="files/entry.css?v=unslop-8">
+  <script src="files/entry.js?v=unslop-8" defer></script>
+  <script src="files/app.js?v=unslop-8" defer></script>
 </head>
 <body>
-  <noscript><style>:root.is-locked{overflow:auto}:root.is-locked body{background:var(--settings-background)}:root.is-locked .site-shell,:root.is-locked .skip-link{visibility:visible}.entry-gate{display:none!important}</style></noscript>
+  <noscript><style>:root.is-locked{overflow:auto}:root.is-locked body{background:var(--page-bg)}:root.is-locked .site-shell,:root.is-locked .skip-link{visibility:visible}.entry-gate{display:none!important}</style></noscript>
   <section class="entry-gate" id="entry-gate" role="dialog" aria-modal="true" aria-label="Unlock sumhex's site">
     <div class="entry-device">
       <div class="entry-screen">
         <div class="entry-wallpaper" aria-hidden="true"></div>
-        <div class="entry-status">
+        <div class="entry-status" aria-hidden="true">
           <div class="entry-status-left">
-            <svg class="entry-signal" viewBox="0 0 28 16" aria-hidden="true"><path d="M0 12h4v4H0zm6-3h4v7H6zm6-3h4v10h-4zm6-3h4v13h-4zm6-3h4v16h-4z"/></svg>
+            <svg class="entry-signal" viewBox="0 0 24 14"><path d="M0 10h3v4H0zm5-2.5h3V14H5zM10 5h3v9h-3zm5-2.5h3V14h-3zM20 0h3v14h-3z"/></svg>
             <span>AT&amp;T</span>
-            <svg class="entry-wifi" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 5a15 15 0 0 1 20 0l-2 2a12 12 0 0 0-16 0zm4 4a9 9 0 0 1 12 0l-2 2a6 6 0 0 0-8 0zm4 4a3 3 0 0 1 4 0l-2 3z"/></svg>
+            <svg class="entry-wifi" viewBox="0 0 20 15"><path d="M1 4.5a13 13 0 0 1 18 0l-1.8 1.8a10.5 10.5 0 0 0-14.4 0zm3.6 3.6a8 8 0 0 1 10.8 0l-1.8 1.8a5.4 5.4 0 0 0-7.2 0zm3.6 3.6a2.8 2.8 0 0 1 3.6 0L10 13.8z"/></svg>
           </div>
-          <svg class="entry-status-lock" viewBox="0 0 14 18" aria-hidden="true"><path d="M3 7V4a4 4 0 0 1 8 0v3h2v10H1V7zm2 0h4V4a2 2 0 0 0-4 0z"/></svg>
-          <div class="entry-status-right" aria-hidden="true">
-            <svg class="entry-rotation" viewBox="0 0 24 22"><path d="M20 10a8 8 0 1 0-2 7l1.5 1.5A10 10 0 1 1 22 10h2l-3 4-3-4z"/><path d="M9 10V8a3 3 0 0 1 6 0v2h1v7H8v-7zm1.5 0h3V8a1.5 1.5 0 0 0-3 0z"/></svg>
-            <span>22%</span>
-            <svg class="entry-battery" viewBox="0 0 29 14"><rect x="1" y="1" width="24" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M27 4h2v6h-2zM3 3h5v8H3z"/></svg>
+          <svg class="entry-status-lock" viewBox="0 0 12 15"><path d="M2.5 6V3.8a3.5 3.5 0 0 1 7 0V6H11v8.5H1V6zm1.8 0h3.4V3.8a1.7 1.7 0 0 0-3.4 0z"/></svg>
+          <div class="entry-status-right">
+            <svg class="entry-battery" viewBox="0 0 25 12"><rect x="0.75" y="0.75" width="21" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M23 3.5h1.8v5H23zM2.5 2.5h17v7h-17z"/></svg>
           </div>
         </div>
         <div class="entry-clock">
@@ -40,9 +38,21 @@
           <time id="entry-date">Wednesday, August 18</time>
         </div>
         <div class="entry-footer">
-          <div class="entry-unlock-track">
+          <div class="entry-unlock" id="entry-unlock" role="slider" tabindex="0" aria-label="Slide to unlock" aria-controls="site-content" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Locked">
             <span class="entry-unlock-label" aria-hidden="true">slide to unlock</span>
-            <input class="entry-unlock" id="entry-unlock" type="range" min="0" max="100" step="0.1" value="0" autocomplete="off" aria-label="Slide to unlock" aria-controls="site-content" aria-valuetext="Locked">
+            <span class="entry-unlock-knob" id="entry-unlock-knob" aria-hidden="true">
+              <svg class="entry-unlock-arrow" viewBox="0 0 34 24">
+                <defs>
+                  <linearGradient id="knob-arrow-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#a9a9a9"/>
+                    <stop offset="0.49" stop-color="#9e9e9e"/>
+                    <stop offset="0.51" stop-color="#848484"/>
+                    <stop offset="1" stop-color="#767676"/>
+                  </linearGradient>
+                </defs>
+                <path d="M1.5 6.75h16.5V1.25L33 12 18 22.75v-5.5H1.5z" fill="url(#knob-arrow-fill)" stroke="#6c6c6c" stroke-width="1" stroke-linejoin="miter"/>
+              </svg>
+            </span>
           </div>
         </div>
       </div>
@@ -51,143 +61,203 @@
   </section>
   <a class="skip-link" href="#home">Skip to content</a>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 2.5 13 8l-8 5.5z"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 16 16"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></symbol>
-    <symbol id="i-prev" viewBox="0 0 16 16"><path d="M8 3v10L1 8zm7 0v10L8 8z"/></symbol>
-    <symbol id="i-next" viewBox="0 0 16 16"><path d="M1 3v10l7-5zm7 0v10l7-5z"/></symbol>
-    <symbol id="i-volume" viewBox="0 0 16 16"><path d="M1 6h3V4h2V2h2v12H6v-2H4v-2H1zm9-2h2v2h2v4h-2v2h-2v-2h2V6h-2z"/></symbol>
-    <symbol id="i-repeat" viewBox="0 0 16 16"><path d="M3 3h8V1l4 3-4 3V5H4v3H2V4h1zm10 10H5v2l-4-3 4-3v2h7V8h2v4h-1z"/></symbol>
-    <symbol id="i-shuffle" viewBox="0 0 16 16"><path d="M1 3h4l6 8h2V9l3 3-3 3v-2h-3L4 5H1zm0 8h3l2-3 1 2-2 3H1zM9 5l1-2h3V1l3 3-3 3V5h-2l-1 2z"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 16 16"><path d="M1 3h6l2 2h6v9H1z"/></symbol>
-    <symbol id="i-computer" viewBox="0 0 16 16"><path d="M1 1h14v10H9v2h4v2H3v-2h4v-2H1zm2 2v6h10V3z"/></symbol>
-    <symbol id="i-link" viewBox="0 0 16 16"><path d="M8 2h6v6h-2V5L6 11l-1-1 6-6H8zM2 4h4v2H4v6h6v-2h2v4H2z"/></symbol>
-    <symbol id="i-disc" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5 1h6v1h2v2h1v2h1v5h-1v2h-2v1h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V2h2zm2 5v1H6v2h1v1h2V9h1V7H9V6z"/></symbol>
-    <symbol id="i-up" viewBox="0 0 16 16"><path d="m8 2-5.5 5.5 1.4 1.4L7 5.3V14h2V5.3l3.1 3.6 1.4-1.4z"/></symbol>
-    <symbol id="i-note" viewBox="0 0 32 32"><path d="M13 6v16.2a5.8 4.3 0 1 0 3 3.8V12l10-2v9.2a5.8 4.3 0 1 0 3 3.8V2z"/></symbol>
-    <defs><linearGradient id="ios-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#eceef0"/><stop offset="1" stop-color="#969da3"/></linearGradient></defs>
+    <symbol id="i-play" viewBox="0 0 18 16"><path d="M4.5 2 15 8l-10.5 6z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 18 16"><path d="M4 2.5h3.5v11H4zm6.5 0H14v11h-3.5z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 20 16"><path d="M1.5 3h2.2v10H1.5zm2.4 5 7.8-5v10zm7.8 0 7.8-5v10z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 20 16"><path d="M.5 3l7.8 5-7.8 5zm7.8 0 7.8 5-7.8 5zm8 0h2.2v10h-2.2z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 16 16"><path d="M1.8 5.8h2.6L8 2.8v10.4L4.4 10.2H1.8z"/><path d="M10.2 5.4a3.8 3.8 0 0 1 0 5.2M12.4 3.4a6.5 6.5 0 0 1 0 9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 18 14"><path d="M4.5 2.5h8V.6L16.5 3.5l-4 2.9V4.5H5a1.5 1.5 0 0 0-1.5 1.5v1H1.6V5.6A3.1 3.1 0 0 1 4.5 2.5zm9 9h-8v1.9L1.5 10.5l4-2.9V9.5H13a1.5 1.5 0 0 0 1.5-1.5V7h1.9v1.4a3.1 3.1 0 0 1-2.9 3.1z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 18 14"><path d="M1 3h3.2c.8 0 1.5.4 2 1l4.2 5.4c.3.4.7.6 1.2.6h1.4V8.1l3.8 2.7-3.8 2.7V11.6h-1.6c-.8 0-1.5-.4-2-1L5.2 5.2C4.9 4.8 4.5 4.6 4 4.6H1zm0 7h3c.5 0 .9-.2 1.2-.6l1.1-1.4 1.2 1.5-1.1 1.3c-.5.6-1.2.8-2 .8H1zm10.4-6c-.5 0-.9.2-1.2.6L9.1 6 7.9 4.5 9 3.2c.5-.6 1.2-.8 2-.8h2V.5l3.8 2.7-3.8 2.7V4z"/></symbol>
+    <defs>
+      <linearGradient id="ios-metal" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.48" stop-color="#dfe3e8"/>
+        <stop offset="1" stop-color="#949ca6"/>
+      </linearGradient>
+    </defs>
   </svg>
   <div class="site-shell" id="site-content">
     <header class="site-header">
       <a class="wordmark" href="#home" aria-label="sumhex home">sumhex</a>
     </header>
     <nav class="navbar" aria-label="Main navigation">
-      <a href="#home" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-computer"/></svg> home</a>
-      <a href="#music"><svg class="icon" aria-hidden="true"><use href="#i-disc"/></svg> music</a>
-      <a href="#buttons"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> 88×31 collection</a>
+      <div class="nav-seg">
+        <a href="#home" aria-current="page">home</a>
+        <a href="#music">music</a>
+        <a href="#buttons">88×31 collection</a>
+      </div>
     </nav>
     <main>
       <div class="desktop-grid">
         <div class="left-column">
-        <section id="home" class="home-panel window-panel" aria-labelledby="welcome-title">
-          <div class="window-heading"><svg class="icon" aria-hidden="true"><use href="#i-computer"/></svg><span>index.html</span></div>
-          <div class="window-content"><h1 id="welcome-title">hello</h1></div>
-        </section>
-        <aside class="socials-panel window-panel" aria-labelledby="socials-title">
-          <div class="window-heading"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><h2 id="socials-title">my socials</h2></div>
-          <ul class="socials">
-        <li>
-          <button class="discord-contact" id="discord-trigger" type="button" aria-haspopup="dialog" aria-controls="discord-alert" aria-expanded="false">
-            <span class="social-icon-tile" aria-hidden="true"><svg class="social-icon" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"/></svg></span> Discord</button>
-        </li>
-        <li><a href="https://steamcommunity.com/profiles/76561198155915638" target="_blank" rel="noopener noreferrer"><span class="social-icon-tile" aria-hidden="true"><svg class="social-icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M496 256c0 137-111.2 248-248.4 248-113.8 0-209.6-76.3-239-180.4l95.2 39.3c6.4 32.1 34.9 56.4 68.9 56.4 39.2 0 71.9-32.4 70.2-73.5l84.5-60.2c52.1 1.3 95.8-40.9 95.8-93.5 0-51.6-42-93.5-93.7-93.5s-93.7 42-93.7 93.5v1.2L176.6 279c-15.5-.9-30.7 3.4-43.5 12.1L0 236.1C10.2 108.4 117.1 8 247.6 8 384.8 8 496 119 496 256zM155.7 384.3l-30.5-12.6a52.79 52.79 0 0 0 27.2 25.8c26.9 11.2 57.8-1.6 69-28.4 5.4-13 5.5-27.3.1-40.3-5.4-13-15.5-23.2-28.5-28.6-12.9-5.4-26.7-5.2-38.9-.6l31.5 13c19.8 8.2 29.2 30.9 20.9 50.7-8.3 19.9-31 29.2-50.8 21zm173.8-129.9c-34.4 0-62.4-28-62.4-62.3s28-62.3 62.4-62.3 62.4 28 62.4 62.3-27.9 62.3-62.4 62.3zm.1-15.6c25.9 0 46.9-21 46.9-46.8 0-25.9-21-46.8-46.9-46.8s-46.9 21-46.9 46.8c.1 25.8 21.1 46.8 46.9 46.8z"/></svg></span> Steam</a></li>
-        <li><a href="https://t.me/birddyna" target="_blank" rel="noopener noreferrer"><span class="social-icon-tile" aria-hidden="true"><svg class="social-icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/></svg></span> Telegram</a></li>
-        <li><a href="https://github.com/sumhex151" target="_blank" rel="noopener noreferrer"><span class="social-icon-tile" aria-hidden="true"><svg class="social-icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span> Github</a></li>
-      </ul>
-        </aside>
+          <section id="home" class="home-panel window-panel" aria-labelledby="welcome-title">
+            <div class="window-heading"><span>index.html</span></div>
+            <div class="window-content">
+              <div class="home-card">
+                <h1 id="welcome-title">hello</h1>
+              </div>
+            </div>
+          </section>
+          <aside class="socials-panel window-panel" aria-labelledby="socials-title">
+            <div class="window-heading"><h2 id="socials-title">my socials</h2></div>
+            <div class="socials-body">
+              <ul class="socials">
+                <li>
+                  <button class="discord-contact" id="discord-trigger" type="button" aria-haspopup="dialog" aria-controls="discord-alert" aria-expanded="false">
+                    <span class="social-icon-tile" aria-hidden="true"><svg class="social-icon" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"/></svg></span>
+                    <span class="social-label">Discord</span>
+                    <span class="chev" aria-hidden="true"></span>
+                  </button>
+                </li>
+                <li>
+                  <a href="https://steamcommunity.com/profiles/76561198155915638" target="_blank" rel="noopener noreferrer">
+                    <span class="social-icon-tile" aria-hidden="true"><svg class="social-icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M496 256c0 137-111.2 248-248.4 248-113.8 0-209.6-76.3-239-180.4l95.2 39.3c6.4 32.1 34.9 56.4 68.9 56.4 39.2 0 71.9-32.4 70.2-73.5l84.5-60.2c52.1 1.3 95.8-40.9 95.8-93.5 0-51.6-42-93.5-93.7-93.5s-93.7 42-93.7 93.5v1.2L176.6 279c-15.5-.9-30.7 3.4-43.5 12.1L0 236.1C10.2 108.4 117.1 8 247.6 8 384.8 8 496 119 496 256zM155.7 384.3l-30.5-12.6a52.79 52.79 0 0 0 27.2 25.8c26.9 11.2 57.8-1.6 69-28.4 5.4-13 5.5-27.3.1-40.3-5.4-13-15.5-23.2-28.5-28.6-12.9-5.4-26.7-5.2-38.9-.6l31.5 13c19.8 8.2 29.2 30.9 20.9 50.7-8.3 19.9-31 29.2-50.8 21zm173.8-129.9c-34.4 0-62.4-28-62.4-62.3s28-62.3 62.4-62.3 62.4 28 62.4 62.3-27.9 62.3-62.4 62.3zm.1-15.6c25.9 0 46.9-21 46.9-46.8 0-25.9-21-46.8-46.9-46.8s-46.9 21-46.9 46.8c.1 25.8 21.1 46.8 46.9 46.8z"/></svg></span>
+                    <span class="social-label">Steam</span>
+                    <span class="chev" aria-hidden="true"></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://t.me/birddyna" target="_blank" rel="noopener noreferrer">
+                    <span class="social-icon-tile" aria-hidden="true"><svg class="social-icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/></svg></span>
+                    <span class="social-label">Telegram</span>
+                    <span class="chev" aria-hidden="true"></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://github.com/sumhex151" target="_blank" rel="noopener noreferrer">
+                    <span class="social-icon-tile" aria-hidden="true"><svg class="social-icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                    <span class="social-label">GitHub</span>
+                    <span class="chev" aria-hidden="true"></span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </aside>
         </div>
-        <div class="music-column"><section class="amp" id="music" aria-labelledby="player-title">
-  <div class="window-heading"><svg class="icon" aria-hidden="true"><use href="#i-disc"/></svg><h2 id="player-title">music</h2></div>
-  <div class="amp-main">
-    <div class="player-info">
-      <div class="track-readout"><span class="track-title" id="track-title">incandescense</span><span id="track-artist">ilydima</span></div>
-    </div>
-    <div class="seek-row"><span id="elapsed">00:00</span><input id="seek" class="retro-range" type="range" min="0" max="100" step="0.1" value="0" aria-label="Playback position" aria-valuetext="0:00" disabled><span id="duration">03:03</span></div>
-    <div class="transport-row"><div class="transport-controls">
-      <button class="transport-button" id="previous" type="button" aria-label="Previous track" title="Previous track"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
-      <button class="transport-button play-button" id="play" type="button" aria-label="Play" title="Play"><svg class="icon" aria-hidden="true"><use id="play-icon" href="#i-play"/></svg></button>
-      <button class="transport-button" id="next" type="button" aria-label="Next track" title="Next track"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
-    </div></div>
-    <div class="volume-row">
-
-      <button id="mute" class="mute-button" type="button" aria-label="Mute" aria-pressed="false" title="Mute"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
-      <input class="retro-range" id="volume" type="range" min="0" max="100" step="1" value="10" aria-label="Volume"><output class="sr-only" id="volume-value" for="volume">10%</output>
-
-    </div>
-    <span id="player-state" class="sr-only" aria-live="polite">READY</span>
-  </div>
-<div class="amp-panel playlist-panel" id="playlist-panel">
-              <div class="amp-panel-title"><h3>playlist</h3><span id="playlist-position">01 / 02</span><div class="playlist-actions"><button class="mode-button" id="shuffle" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg></button><button class="mode-button" id="repeat" type="button" aria-label="Repeat playlist" aria-pressed="true" title="Repeat playlist"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg></button><span>2 songs</span></div></div>
+        <div class="music-column">
+          <section class="amp" id="music" aria-labelledby="player-title">
+            <div class="window-heading amp-heading">
+              <div class="track-readout">
+                <span id="track-artist">ilydima</span>
+                <h2 class="track-title" id="player-title"><span id="track-title">incandescense</span></h2>
+              </div>
+            </div>
+            <div class="scrubber-bar">
+              <div class="seek-row">
+                <span id="elapsed">0:00</span>
+                <input id="seek" class="retro-range" type="range" min="0" max="100" step="0.1" value="0" aria-label="Playback position" aria-valuetext="0:00 of 3:03">
+                <span id="duration">-3:03</span>
+              </div>
+              <div class="scrubber-modes">
+                <button class="mode-button" id="repeat" type="button" aria-label="Repeat playlist" aria-pressed="true" title="Repeat playlist"><svg class="icon" aria-hidden="true"><use href="#i-repeat"/></svg></button>
+                <span id="playlist-position">1 of 2</span>
+                <button class="mode-button" id="shuffle" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+              </div>
+            </div>
+            <div class="amp-panel playlist-panel" id="playlist-panel">
               <ol class="playlist" aria-label="Music playlist">
-                <li><button class="playlist-track is-current" type="button" data-track="0" aria-current="true"><span class="playlist-number">01</span><span><strong>incandescense</strong><small>ilydima</small></span><span class="track-indicator" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span></button></li>
-                <li><button class="playlist-track" type="button" data-track="1"><span class="playlist-number">02</span><span><strong>Scar Doesn't Disappear</strong></span><span class="track-indicator" aria-hidden="true"><svg class="icon"><use href="#i-play"/></svg></span></button></li>
+                <li>
+                  <button class="playlist-track is-current" type="button" data-track="0" aria-current="true">
+                    <span class="playlist-number"><span class="track-num-text">1</span><svg class="icon track-playing-icon" aria-hidden="true"><use href="#i-volume"/></svg></span>
+                    <span class="playlist-meta"><strong>incandescense</strong><small>ilydima</small></span>
+                    <span class="playlist-duration">3:03</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="playlist-track" type="button" data-track="1">
+                    <span class="playlist-number"><span class="track-num-text">2</span><svg class="icon track-playing-icon" aria-hidden="true"><use href="#i-volume"/></svg></span>
+                    <span class="playlist-meta"><strong>Scar Doesn't Disappear</strong><small>Yume Nikki</small></span>
+                    <span class="playlist-duration">1:02</span>
+                  </button>
+                </li>
               </ol>
+              <div class="playlist-filler" aria-hidden="true"></div>
+            </div>
+            <div class="amp-deck">
+              <div class="transport-row">
+                <div class="transport-controls">
+                  <button class="transport-button" id="previous" type="button" aria-label="Previous track" title="Previous track"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                  <button class="transport-button play-button" id="play" type="button" aria-label="Play" title="Play"><svg class="icon" aria-hidden="true"><use id="play-icon" href="#i-play"/></svg></button>
+                  <button class="transport-button" id="next" type="button" aria-label="Next track" title="Next track"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+                </div>
+              </div>
+              <div class="volume-row">
+                <button id="mute" class="mute-button" type="button" aria-label="Mute" aria-pressed="false" title="Mute"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg></button>
+                <input class="retro-range" id="volume" type="range" min="0" max="100" step="1" value="10" aria-label="Volume">
+                <output class="sr-only" id="volume-value" for="volume">10%</output>
+              </div>
+              <span id="player-state" class="sr-only" aria-live="polite">READY</span>
             </div>
             <p class="player-message" id="player-message" role="status" aria-live="polite"></p>
-            <audio id="myaudio" preload="none" aria-label="ilydima — incandescense"><source src="files/ilydima%20-%20incandescense.mp3" type="audio/mpeg"></audio>
+            <audio id="myaudio" preload="metadata" aria-label="ilydima — incandescense"><source src="files/ilydima%20-%20incandescense.mp3" type="audio/mpeg"></audio>
             <noscript><p class="noscript-message">JavaScript is off. <a href="files/ilydima%20-%20incandescense.mp3">Listen to ilydima — incandescense</a>.</p></noscript>
-          </section></div>
+          </section>
+        </div>
       </div>
       <section class="buttons-panel window-panel" id="buttons" aria-labelledby="buttons-title">
-        <div class="buttons-heading window-heading"><h2 id="buttons-title">88×31 collection</h2><a href="https://cyber.dabamos.de/88x31/index.html" target="_blank" rel="noopener noreferrer">[ more ]</a></div>
+        <div class="buttons-heading window-heading">
+          <h2 id="buttons-title">88×31 collection</h2>
+          <a class="bar-button" href="https://cyber.dabamos.de/88x31/index.html" target="_blank" rel="noopener noreferrer">more</a>
+        </div>
         <div class="gifs-container" role="group" aria-label="88 by 31 web buttons">
-        <img src="files/aoltos_a.gif" alt="AOL Terms of Service" width="88" height="31" loading="lazy" decoding="async">
-        <a href="https://archlinux.org/" target="_blank" rel="noopener noreferrer"><img src="files/arch.png" alt="Arch Linux" width="88" height="31" loading="lazy" decoding="async"></a>
-        <img src="files/bestview.gif" alt="Best viewed with a computer" width="88" height="31" loading="lazy" decoding="async">
-        <a href="https://dl.malwarewatch.org/" target="_blank" rel="noopener noreferrer"><img src="files/cd_rom.gif" alt="CD-ROM software archive" width="88" height="31" loading="lazy" decoding="async"></a>
-        <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer"><img src="files/best_chrome.gif" alt="Google Chrome" width="88" height="31" loading="lazy" decoding="async"></a>
-        <a href="https://debian.org/" target="_blank" rel="noopener noreferrer"><img src="files/debian.gif" alt="Debian" width="88" height="31" loading="lazy" decoding="async"></a>
-        <img src="files/fix_ieget_animated.gif" alt="Microsoft Internet Explorer" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/getflashplayer.gif" alt="Get Flash Player" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/gnunano.gif" alt="GNU nano" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/ipv6.gif" alt="IPv6" width="88" height="31" loading="lazy" decoding="async">
-        <a href="https://webtv.zone/" target="_blank" rel="noopener noreferrer"><img src="files/iwatchwebtv.gif" alt="I watch WebTV" width="88" height="31" loading="lazy" decoding="async"></a>
-        <a href="https://www.java.com/en/download/ie_manual.jsp" target="_blank" rel="noopener noreferrer"><img src="files/javanow.gif" alt="Java" width="88" height="31" loading="lazy" decoding="async"></a>
-        <img src="files/aol-user.gif" alt="AOL user" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/adobe_getareader.gif" alt="Get Adobe Reader" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/members-choice.gif" alt="Members’ choice" width="88" height="31" loading="lazy" decoding="async">
-        <span class="row-break" aria-hidden="true"></span>
-        <a href="https://www.mozilla.org/en-US/firefox/all/#product-desktop-release" target="_blank" rel="noopener noreferrer"><img src="files/moziscool.gif" alt="Mozilla is cool" width="88" height="31" loading="lazy" decoding="async"></a>
-        <img src="files/msfrontpage.gif" alt="Microsoft FrontPage" width="88" height="31" loading="lazy" decoding="async">
-        <a href="https://escargot.chat/" target="_blank" rel="noopener noreferrer"><img src="files/mslive.gif" alt="Windows Live Messenger" width="88" height="31" loading="lazy" decoding="async"></a>
-        <img src="files/msnexp.gif" alt="MSN Explorer" width="88" height="31" loading="lazy" decoding="async">
-        <a href="https://neocities.org/" target="_blank" rel="noopener noreferrer"><img src="files/nc_tropic.gif" alt="Neocities" width="88" height="31" loading="lazy" decoding="async"></a>
-        <a href="https://norton.com/antivirus" target="_blank" rel="noopener noreferrer"><img src="files/norton2.gif" alt="Norton Antivirus" width="88" height="31" loading="lazy" decoding="async"></a>
-        <img src="files/jquery.gif" alt="jQuery" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/noweb32.gif" alt="No Web 3.0" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/quicktime6req.gif" alt="QuickTime 6 required" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/shockwave2.gif" alt="Shockwave" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/sun.gif" alt="Sun Microsystems" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/win95.gif" alt="Windows 95" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/winmedia.gif" alt="Windows Media" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/madewithnotepad2.gif" alt="Made with Notepad" width="88" height="31" loading="lazy" decoding="async">
-        <a href="http://wiby.me/" target="_blank" rel="noopener noreferrer"><img src="files/wiby.gif" alt="Wiby search" width="88" height="31" loading="lazy" decoding="async"></a>
-        <span class="row-break" aria-hidden="true"></span>
-        <a href="https://windows96.net/" target="_blank" rel="noopener noreferrer"><img src="files/w96_button.gif" alt="Windows 96" width="88" height="31" loading="lazy" decoding="async"></a>
-        <img src="files/hotgraphics.gif" alt="Hot graphics" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/macmade.gif" alt="Made on a Mac" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/made_with_windows.gif" alt="Made with Windows" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/microsoftbw.gif" alt="Microsoft" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/msie.gif" alt="Internet Explorer" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/csplayer.gif" alt="Counter-Strike player" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/no-button.gif" alt="No button" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/nocookie.gif" alt="No cookies" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/nofuckingthanks.gif" alt="No thanks" width="88" height="31" loading="lazy" decoding="async">
-        <a href="https://discord.com/" target="_blank" rel="noopener noreferrer"><img src="files/discord_now.gif" alt="Discord" width="88" height="31" loading="lazy" decoding="async"></a>
-        <img src="files/eftpbutton.gif" alt="FTP" width="88" height="31" loading="lazy" decoding="async">
-        <a href="https://www.mozilla.org/en-US/firefox/all/#product-desktop-release" target="_blank" rel="noopener noreferrer"><img src="files/firen00bs.gif" alt="Firefox" width="88" height="31" loading="lazy" decoding="async"></a>
-        <img src="files/winamp3.gif" alt="Winamp 3" width="88" height="31" loading="lazy" decoding="async">
-        <img src="files/best_free.gif" alt="Best viewed with free software" width="88" height="31" loading="lazy" decoding="async">
-      </div>
+          <img src="files/aoltos_a.gif" alt="AOL Terms of Service" width="88" height="31" loading="lazy" decoding="async">
+          <a href="https://archlinux.org/" target="_blank" rel="noopener noreferrer"><img src="files/arch.png" alt="Arch Linux" width="88" height="31" loading="lazy" decoding="async"></a>
+          <img src="files/bestview.gif" alt="Best viewed with a computer" width="88" height="31" loading="lazy" decoding="async">
+          <a href="https://dl.malwarewatch.org/" target="_blank" rel="noopener noreferrer"><img src="files/cd_rom.gif" alt="CD-ROM software archive" width="88" height="31" loading="lazy" decoding="async"></a>
+          <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer"><img src="files/best_chrome.gif" alt="Google Chrome" width="88" height="31" loading="lazy" decoding="async"></a>
+          <a href="https://debian.org/" target="_blank" rel="noopener noreferrer"><img src="files/debian.gif" alt="Debian" width="88" height="31" loading="lazy" decoding="async"></a>
+          <img src="files/fix_ieget_animated.gif" alt="Microsoft Internet Explorer" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/getflashplayer.gif" alt="Get Flash Player" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/gnunano.gif" alt="GNU nano" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/ipv6.gif" alt="IPv6" width="88" height="31" loading="lazy" decoding="async">
+          <a href="https://webtv.zone/" target="_blank" rel="noopener noreferrer"><img src="files/iwatchwebtv.gif" alt="I watch WebTV" width="88" height="31" loading="lazy" decoding="async"></a>
+          <a href="https://www.java.com/en/download/ie_manual.jsp" target="_blank" rel="noopener noreferrer"><img src="files/javanow.gif" alt="Java" width="88" height="31" loading="lazy" decoding="async"></a>
+          <img src="files/aol-user.gif" alt="AOL user" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/adobe_getareader.gif" alt="Get Adobe Reader" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/members-choice.gif" alt="Members’ choice" width="88" height="31" loading="lazy" decoding="async">
+          <a href="https://www.mozilla.org/en-US/firefox/all/#product-desktop-release" target="_blank" rel="noopener noreferrer"><img src="files/moziscool.gif" alt="Mozilla is cool" width="88" height="31" loading="lazy" decoding="async"></a>
+          <img src="files/msfrontpage.gif" alt="Microsoft FrontPage" width="88" height="31" loading="lazy" decoding="async">
+          <a href="https://escargot.chat/" target="_blank" rel="noopener noreferrer"><img src="files/mslive.gif" alt="Windows Live Messenger" width="88" height="31" loading="lazy" decoding="async"></a>
+          <img src="files/msnexp.gif" alt="MSN Explorer" width="88" height="31" loading="lazy" decoding="async">
+          <a href="https://neocities.org/" target="_blank" rel="noopener noreferrer"><img src="files/nc_tropic.gif" alt="Neocities" width="88" height="31" loading="lazy" decoding="async"></a>
+          <a href="https://norton.com/antivirus" target="_blank" rel="noopener noreferrer"><img src="files/norton2.gif" alt="Norton Antivirus" width="88" height="31" loading="lazy" decoding="async"></a>
+          <img src="files/jquery.gif" alt="jQuery" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/noweb32.gif" alt="No Web 3.0" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/quicktime6req.gif" alt="QuickTime 6 required" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/shockwave2.gif" alt="Shockwave" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/sun.gif" alt="Sun Microsystems" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/win95.gif" alt="Windows 95" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/winmedia.gif" alt="Windows Media" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/madewithnotepad2.gif" alt="Made with Notepad" width="88" height="31" loading="lazy" decoding="async">
+          <a href="https://wiby.me/" target="_blank" rel="noopener noreferrer"><img src="files/wiby.gif" alt="Wiby search" width="88" height="31" loading="lazy" decoding="async"></a>
+          <a href="https://windows96.net/" target="_blank" rel="noopener noreferrer"><img src="files/w96_button.gif" alt="Windows 96" width="88" height="31" loading="lazy" decoding="async"></a>
+          <img src="files/hotgraphics.gif" alt="Hot graphics" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/macmade.gif" alt="Made on a Mac" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/made_with_windows.gif" alt="Made with Windows" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/microsoftbw.gif" alt="Microsoft" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/msie.gif" alt="Internet Explorer" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/csplayer.gif" alt="Counter-Strike player" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/no-button.gif" alt="No button" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/nocookie.gif" alt="No cookies" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/nofuckingthanks.gif" alt="No thanks" width="88" height="31" loading="lazy" decoding="async">
+          <a href="https://discord.com/" target="_blank" rel="noopener noreferrer"><img src="files/discord_now.gif" alt="Discord" width="88" height="31" loading="lazy" decoding="async"></a>
+          <img src="files/eftpbutton.gif" alt="FTP" width="88" height="31" loading="lazy" decoding="async">
+          <a href="https://www.mozilla.org/en-US/firefox/all/#product-desktop-release" target="_blank" rel="noopener noreferrer"><img src="files/firen00bs.gif" alt="Firefox" width="88" height="31" loading="lazy" decoding="async"></a>
+          <img src="files/winamp3.gif" alt="Winamp 3" width="88" height="31" loading="lazy" decoding="async">
+          <img src="files/best_free.gif" alt="Best viewed with free software" width="88" height="31" loading="lazy" decoding="async">
+        </div>
       </section>
     </main>
   </div>
   <dialog class="ios-alert" id="discord-alert" aria-labelledby="discord-alert-title" aria-describedby="discord-alert-description">
-    <h2 id="discord-alert-title">Discord</h2>
-    <p id="discord-alert-description"><span id="discord-username">sumhex151</span></p>
-    <p class="ios-alert-status" id="discord-copy-status" role="status" aria-live="polite" hidden></p>
-    <div class="ios-alert-actions">
-      <button id="discord-cancel" type="button">Cancel</button>
-      <button id="discord-copy" type="button" autofocus>Copy</button>
+    <div class="ios-alert-body">
+      <h2 id="discord-alert-title">Discord</h2>
+      <p id="discord-alert-description"><span id="discord-username">sumhex151</span></p>
+      <p class="ios-alert-status" id="discord-copy-status" role="status" aria-live="polite" hidden></p>
+      <div class="ios-alert-actions">
+        <button id="discord-cancel" type="button">Cancel</button>
+        <button id="discord-copy" type="button" autofocus>Copy</button>
+      </div>
     </div>
   </dialog>
 </body>
